@@ -1,0 +1,11 @@
+Language: Java 21
+Build: Gradle (wrapper)
+Framework: Spring Boot with Spring Data JPA and Spring Security
+Data: PostgreSQL, Flyway dependency present
+Entities: Use Lombok Getter/Setter, UUID ids for Student/Teacher/Assignment, Long for Grade
+Services: Validate required fields and throw IllegalArgumentException on invalid input
+Controllers: Use ResponseEntity and return 400 on IllegalArgumentException
+DTOs: Use DTOs for request payloads when entity mapping is not direct
+Tests: Use @SpringBootTest and assert behavior, not only persistence
+Config: application.yaml uses env vars; test config uses local datasource
+Frontend: static index.html, index.js is available for wiring UI
