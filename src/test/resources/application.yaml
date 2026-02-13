@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: betteredupage
+  datasource:
+    url: jdbc:postgresql://localhost:5432/betteredupage
+    username: postgres
+    password: donpollo
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
