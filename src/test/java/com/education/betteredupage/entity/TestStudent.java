@@ -1,5 +1,6 @@
 package com.education.betteredupage.entity;
 
+import com.education.betteredupage.dto.StudentJson;
 import com.education.betteredupage.repository.StudentRepository;
 import com.education.betteredupage.service.StudentService;
 import org.junit.jupiter.api.Assertions;
@@ -25,7 +26,7 @@ public class TestStudent
 		student = new Student();
 		student.setName("Jack");
 		student.setSurname("Smith");
-		student.setGrade("5A");
+		student.setClassRoom("5A");
 		student.setUsername("cooljack_15");
 		student.setPassword("secure_password");
 		student.setParentEmail("WW.braxtonhenley@gmail.com");
@@ -40,13 +41,16 @@ public class TestStudent
 	@Test
 	public void testInvalidStudent()
 	{
-		Student invalidStudent = new Student();
-		invalidStudent.setSurname("Smith");
-		invalidStudent.setGrade("5A");
-		invalidStudent.setUsername("cooljack_15");
-		invalidStudent.setPassword("secure_password");
-		invalidStudent.setParentEmail("WW.braxtonhenley@gmail.com");
-		invalidStudent.setParentPhoneNumber(1111);
+		StudentJson invalidStudent = new StudentJson(
+			null,
+			null,
+			"Smith",
+			"5A",
+			"cooljack_15",
+			"secure_password",
+			"WW.braxtonhenley@gmail.com",
+			1111
+		);
 
 		Assertions.assertThrows(IllegalArgumentException.class, () -> studentService.add(invalidStudent));
 	}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Panel</title>
+</head>
+<body>
+<h1>Teacher Panel</h1>
+
+<h2>Add Assignment</h2>
+<form id="assignmentForm">
+    <label for="assignmentClassRoom">Classroom:</label><input type="text" id="assignmentClassRoom">
+    <label for="assignmentSubject">Subject:</label><input type="text" id="assignmentSubject">
+    <label for="assignmentDescription">Description:</label><input type="text" id="assignmentDescription">
+    <label for="assignmentDeadline">Deadline:</label><input type="date" id="assignmentDeadline">
+    <button type="submit">Create Assignment</button>
+</form>
+
+<h2>Students by Classroom</h2>
+<label for="studentsClassRoom">Classroom:</label><input type="text" id="studentsClassRoom">
+<button id="loadStudents">Load Students</button>
+<ul id="studentsList"></ul>
+
+<h2>Add Grade</h2>
+<form id="gradeForm">
+    <label for="gradeSubject">Subject:</label><input type="text" id="gradeSubject">
+    <label for="gradeValue">Grade:</label><input type="number" id="gradeValue">
+    <button type="submit">Submit Grade</button>
+</form>
+
+<script src="js/teacher.js"></script>
+</body>
+</html>

@@ -21,7 +21,7 @@ public class Student
 
 	@Column(nullable = false) private String name;
 	@Column(nullable = false) private String surname;
-	@Column(nullable = false) private String grade;
+	@Column(nullable = false) private String classRoom;
 	@Column(nullable = false) private String username;
 	@Column(nullable = false) private String password;
 	@Column(nullable = false) private String parentEmail;

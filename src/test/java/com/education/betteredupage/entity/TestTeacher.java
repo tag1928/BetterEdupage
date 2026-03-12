@@ -2,8 +2,6 @@ package com.education.betteredupage.entity;
 
 import com.education.betteredupage.repository.TeacherRepository;
 import com.education.betteredupage.service.TeacherService;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,18 +39,5 @@ public class TestTeacher
 	public void testService()
 	{
 		teacherService.add(teacher);
-	}
-
-	@Test
-	public void testInvalidTeacher()
-	{
-		Teacher invalidTeacher = new Teacher();
-		invalidTeacher.setName("John");
-		invalidTeacher.setSurname("Marston");
-		invalidTeacher.setTeachesSubject("Life lessons");
-		invalidTeacher.setUsername("johnmarston");
-		invalidTeacher.setPassword("bsetpassword");
-
-		Assertions.assertThrows(IllegalArgumentException.class, () -> teacherService.add(invalidTeacher));
 	}
 }

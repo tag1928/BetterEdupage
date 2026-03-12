@@ -16,6 +16,7 @@ public class Assignment
 	@GeneratedValue(strategy = GenerationType.UUID)
 	@Column(nullable = false) private UUID id;
 
+	@Column(nullable = false) private String classRoom;
 	@Column(nullable = false) private String subject;
 	@Column(nullable = false) private String description;
 	@Column(nullable = false) private Date deadline;

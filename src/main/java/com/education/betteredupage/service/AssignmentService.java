@@ -13,6 +13,7 @@ public class AssignmentService
 
 	private boolean isValid(Assignment assignment)
 	{
+		if (assignment.getClassRoom() == null || assignment.getClassRoom().isEmpty()) return false;
 		if (assignment.getSubject() == null || assignment.getSubject().isEmpty()) return false;
 		if (assignment.getDescription() == null || assignment.getDescription().isEmpty()) return false;
 		if (assignment.getDeadline() == null) return false;
@@ -24,5 +25,10 @@ public class AssignmentService
 	{
 		if (isValid(assignment)) assignmentRepository.save(assignment);
 		else throw new IllegalArgumentException("At AssignmentService::add(): A necessary field is empty!");
+	}
+
+	public java.util.List<Assignment> getByGrade(String grade)
+	{
+		return assignmentRepository.findByClassRoomOrderByIdAsc(grade);
 	}
 }

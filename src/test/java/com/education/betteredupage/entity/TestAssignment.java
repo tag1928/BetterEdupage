@@ -23,6 +23,7 @@ public class TestAssignment
 	public void test()
 	{
 		Assignment assignment = new Assignment();
+		assignment.setClassRoom("5A");
 		assignment.setSubject("Life advice");
 		assignment.setDescription("On page 2 of book, realise books don't teach everything, so go and experience life!");
 		assignment.setDeadline(Date.from(Instant.now()));
@@ -36,6 +37,17 @@ public class TestAssignment
 		Assignment invalidAssignment = new Assignment();
 		invalidAssignment.setSubject("Life advice");
 		invalidAssignment.setDescription("Missing deadline");
+
+		Assertions.assertThrows(IllegalArgumentException.class, () -> assignmentService.add(invalidAssignment));
+	}
+
+	@Test
+	public void testInvalidAssignmentMissingGrade()
+	{
+		Assignment invalidAssignment = new Assignment();
+		invalidAssignment.setSubject("Life advice");
+		invalidAssignment.setDescription("Missing grade");
+		invalidAssignment.setDeadline(Date.from(Instant.now()));
 
 		Assertions.assertThrows(IllegalArgumentException.class, () -> assignmentService.add(invalidAssignment));
 	}

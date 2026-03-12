@@ -27,7 +27,7 @@ public class TestGrade
 		Student student = new Student();
 		student.setName("Jack");
 		student.setSurname("Smith");
-		student.setGrade("5");
+		student.setClassRoom("5");
 		student.setUsername("cooljack_15");
 		student.setPassword("secure_password");
 		student.setParentEmail("WW.alsdkfj");
@@ -48,7 +48,7 @@ public class TestGrade
 		Student student = new Student();
 		student.setName("Jack");
 		student.setSurname("Smith");
-		student.setGrade("5");
+		student.setClassRoom("5");
 		student.setUsername("cooljack_15");
 		student.setPassword("secure_password");
 		student.setParentEmail("WW.alsdkfj");

@@ -7,6 +7,7 @@ import com.education.betteredupage.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -35,11 +36,28 @@ public class GradeService
 		return output;
 	}
 
+	private GradeJson convert(Grade grade)
+	{
+		return new GradeJson(
+			grade.getStudent().getID().toString(),
+			grade.getSubject(),
+			grade.getGradeValue()
+		);
+	}
+
 	public void add(GradeJson gradeJson) throws IllegalArgumentException
 	{
 		Grade grade = convert(gradeJson);
 
 		if (isValid(grade)) gradeRepository.save(grade);
 		else throw new IllegalArgumentException("At GradeService::add(): A necessary field is empty!");
+	}
+
+	public List<GradeJson> getByStudentId(UUID studentId)
+	{
+		return gradeRepository.findByStudentIdOrderByIdAsc(studentId)
+			.stream()
+			.map(this::convert)
+			.toList();
 	}
 }
