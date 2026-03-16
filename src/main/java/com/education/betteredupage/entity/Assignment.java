@@ -14,10 +14,19 @@ public class Assignment
 {
 	@Id
 	@GeneratedValue(strategy = GenerationType.UUID)
-	@Column(nullable = false) private UUID id;
+	@Column(nullable = false) private UUID ID;
 
-	@Column(nullable = false) private String classRoom;
+	@ManyToOne
+	@JoinColumn(name = "teacher_id")
+	private Teacher teacher;
+
+	@ManyToOne
+	@JoinColumn(name = "class_room")
+	private ClassRoom classRoom;
+
 	@Column(nullable = false) private String subject;
+	@Column(nullable = false) private String title;
 	@Column(nullable = false) private String description;
 	@Column(nullable = false) private Date deadline;
+	@Column(nullable = false) private Date createdAt;
 }

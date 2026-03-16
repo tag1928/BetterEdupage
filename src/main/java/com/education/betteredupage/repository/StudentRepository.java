@@ -12,5 +12,12 @@ import java.util.UUID;
 public interface StudentRepository extends JpaRepository<Student, UUID>
 {
 	Optional<Student> findByUsername(String username);
-	List<Student> findByClassRoomOrderByIDAsc(String classRoom);
+	Optional<Student> findByEmail(String email);
+	List<Student> findByClassRoom_IDAndActiveTrueOrderByIDAsc(String classRoomId);
+	List<Student> findByActiveOrderByIDAsc(boolean active);
+	List<Student> findByNameContainingIgnoreCaseAndSurnameContainingIgnoreCaseAndClassRoom_IDContainingIgnoreCaseAndActiveTrueOrderByIDAsc(
+		String name,
+		String surname,
+		String classRoomId
+	);
 }

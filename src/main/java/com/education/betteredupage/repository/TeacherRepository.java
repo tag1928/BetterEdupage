@@ -11,4 +11,6 @@ import java.util.UUID;
 public interface TeacherRepository extends JpaRepository<Teacher, UUID>
 {
 	Optional<Teacher> findByUsername(String username);
+	Optional<Teacher> findByEmail(String email);
+	java.util.List<Teacher> findByActiveOrderByIDAsc(boolean active);
 }

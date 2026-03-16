@@ -12,4 +12,6 @@ public class GradeJson
 	private String studentID;
 	private String subject;
 	private Integer gradeValue;
+	private String assignmentID;
+	private String createdAt;
 }

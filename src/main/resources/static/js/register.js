@@ -19,65 +19,36 @@ const postJson = async (path, payload) => {
   }
 };
 
-const handleStudentSubmit = async (event) => {
+const handleDirectorRegister = async (event) => {
   event.preventDefault();
 
   const payload = {
-    name: getValue("studentName"),
-    surname: getValue("studentSurname"),
-    grade: getValue("studentGrade"),
-    parentEmail: getValue("parentEmail"),
-    parentPhoneNumber: Number(getValue("parentPhone")),
-    username: getValue("studentUsername"),
-    password: getValue("studentPassword"),
+    schoolName: getValue("schoolName"),
+    schoolAddress: getValue("schoolAddress"),
+    name: getValue("directorName"),
+    surname: getValue("directorSurname"),
+    phoneNumber: getValue("directorPhoneNumber"),
+    email: getValue("directorEmail"),
+    username: getValue("directorUsername"),
+    password: getValue("directorPassword"),
   };
 
-  if (!payload.name || !payload.surname || !payload.grade) {
-    alert("Please fill in all required student fields.");
+  if (!payload.schoolName || !payload.schoolAddress || !payload.name || !payload.surname) {
+    alert("Please fill in all required fields.");
     return;
   }
 
   try {
-    await postJson("/student/register", payload);
-    alert("Student registered successfully.");
+    await postJson("/director/register", payload);
+    alert("School registered successfully.");
   } catch (error) {
-    alert("Student registration failed.");
-  }
-};
-
-const handleTeacherSubmit = async (event) => {
-  event.preventDefault();
-
-  const payload = {
-    name: getValue("teacherName"),
-    surname: getValue("teacherSurname"),
-    teachesSubject: getValue("teacherSubject"),
-    email: getValue("teacherEmail"),
-    username: getValue("teacherUsername"),
-    password: getValue("teacherPassword"),
-  };
-
-  if (!payload.name || !payload.surname || !payload.teachesSubject) {
-    alert("Please fill in all required teacher fields.");
-    return;
-  }
-
-  try {
-    await postJson("/teacher/register", payload);
-    alert("Teacher registered successfully.");
-  } catch (error) {
-    alert("Teacher registration failed.");
+    alert("School registration failed.");
   }
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-  const studentForm = document.getElementById("studentForm");
-  if (studentForm) {
-    studentForm.addEventListener("submit", handleStudentSubmit);
-  }
-
-  const teacherForm = document.getElementById("teacherForm");
-  if (teacherForm) {
-    teacherForm.addEventListener("submit", handleTeacherSubmit);
+  const form = document.getElementById("directorRegisterForm");
+  if (form) {
+    form.addEventListener("submit", handleDirectorRegister);
   }
 });

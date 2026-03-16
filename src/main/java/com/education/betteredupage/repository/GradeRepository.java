@@ -12,6 +12,9 @@ import java.util.UUID;
 @Repository
 public interface GradeRepository extends JpaRepository<Grade, Long>
 {
-	@Query("select g from grade g where g.student.ID = :studentId order by g.ID asc")
-	List<Grade> findByStudentIdOrderByIdAsc(@Param("studentId") UUID studentId);
+	@Query("select g from grade g where g.student.ID = :studentId order by g.createdAt asc")
+	List<Grade> findByStudentIdOrderByCreatedAtAsc(@Param("studentId") UUID studentId);
+
+	@Query("select count(g) from grade g where g.assignment.ID = :assignmentId")
+	long countByAssignmentId(@Param("assignmentId") UUID assignmentId);
 }

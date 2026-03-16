@@ -1,17 +1,18 @@
 package com.education.betteredupage.controller;
 
 import com.education.betteredupage.dto.StudentJson;
+import com.education.betteredupage.service.AuthenticationService;
 import com.education.betteredupage.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.security.core.AuthenticationException;
-import org.springframework.security.core.context.SecurityContext;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import jakarta.servlet.http.HttpServletRequest;
 
 import java.util.List;
@@ -25,7 +26,7 @@ public class StudentController
 	private StudentService studentService;
 
 	@Autowired
-	private AuthenticationManager authenticationManager;
+	private AuthenticationService authenticationService;
 
 	@PostMapping("/register")
 	public ResponseEntity<Void> post(@RequestBody StudentJson student)
@@ -63,24 +64,29 @@ public class StudentController
 		}
 	}
 
+	@GetMapping("/search")
+	public ResponseEntity<List<StudentJson>> search(
+		@RequestParam(required = false) String name,
+		@RequestParam(required = false) String surname,
+		@RequestParam(required = false) String classRoom
+	)
+	{
+		return ResponseEntity.ok(studentService.search(name, surname, classRoom));
+	}
+
 	@PostMapping("/login")
 	public ResponseEntity<Map<String, String>> login(@RequestParam String username, @RequestParam String password, HttpServletRequest request)
 	{
 		try
 		{
-			Authentication authentication = authenticationManager.authenticate(
-				new UsernamePasswordAuthenticationToken(username, password)
-			);
-			SecurityContext context = SecurityContextHolder.createEmptyContext();
-			context.setAuthentication(authentication);
-			request.getSession(true).setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context);
+			authenticationService.login(username, password, request);
 
-			var student = studentService.getByUsername(username);
-			String studentId = student.getID().toString();
+			StudentJson student = studentService.getByUsername(username);
+			String studentId = student.getID();
 			String classRoom = student.getClassRoom();
 			return ResponseEntity.ok(Map.of("studentId", studentId, "classRoom", classRoom));
 		}
-		catch (AuthenticationException e)
+		catch (AuthenticationException | IllegalArgumentException e)
 		{
 			return ResponseEntity.status(401).build();
 		}

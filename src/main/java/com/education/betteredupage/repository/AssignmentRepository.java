@@ -10,5 +10,6 @@ import java.util.UUID;
 @Repository
 public interface AssignmentRepository extends JpaRepository<Assignment, UUID>
 {
-	List<Assignment> findByClassRoomOrderByIdAsc(String classRoom);
+	List<Assignment> findByClassRoom_IDOrderByDeadlineAsc(String classRoomId);
+	List<Assignment> findByTeacher_IDOrderByCreatedAtDesc(UUID teacherId);
 }

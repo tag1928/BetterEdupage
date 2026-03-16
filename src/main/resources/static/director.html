@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Director Dashboard</title>
+</head>
+<body>
+<h1>School Director Dashboard</h1>
+
+<h2>Create Teacher</h2>
+<form id="createTeacherForm">
+    <label for="teacherName">Name:</label><input type="text" id="teacherName">
+    <label for="teacherSurname">Surname:</label><input type="text" id="teacherSurname">
+    <label for="teacherSubject">Teaches Subject:</label><input type="text" id="teacherSubject">
+    <label for="teacherPhone">Phone Number:</label><input type="text" id="teacherPhone">
+    <label for="teacherEmail">Email:</label><input type="email" id="teacherEmail">
+    <label for="teacherUsername">Username:</label><input type="text" id="teacherUsername">
+    <label for="teacherPassword">Password:</label><input type="password" id="teacherPassword">
+    <button type="submit">Create Teacher</button>
+</form>
+
+<h2>Create Student</h2>
+<form id="createStudentForm">
+    <label for="studentName">Name:</label><input type="text" id="studentName">
+    <label for="studentSurname">Surname:</label><input type="text" id="studentSurname">
+    <label for="studentClassRoom">Classroom:</label><input type="text" id="studentClassRoom">
+    <label for="studentEmail">Email:</label><input type="email" id="studentEmail">
+    <label for="studentPhone">Phone Number:</label><input type="text" id="studentPhone">
+    <label for="parentEmail">Parent Email:</label><input type="email" id="parentEmail">
+    <label for="parentPhone">Parent Phone:</label><input type="text" id="parentPhone">
+    <label for="studentUsername">Username:</label><input type="text" id="studentUsername">
+    <label for="studentPassword">Password:</label><input type="password" id="studentPassword">
+    <button type="submit">Create Student</button>
+</form>
+
+<h2>Edit Teacher</h2>
+<form id="editTeacherForm">
+    <label for="editTeacherId">Teacher ID:</label><input type="text" id="editTeacherId">
+    <label for="editTeacherName">Name:</label><input type="text" id="editTeacherName">
+    <label for="editTeacherSurname">Surname:</label><input type="text" id="editTeacherSurname">
+    <label for="editTeacherSubject">Teaches Subject:</label><input type="text" id="editTeacherSubject">
+    <label for="editTeacherPhone">Phone Number:</label><input type="text" id="editTeacherPhone">
+    <label for="editTeacherEmail">Email:</label><input type="email" id="editTeacherEmail">
+    <label for="editTeacherUsername">Username:</label><input type="text" id="editTeacherUsername">
+    <label for="editTeacherPassword">Password:</label><input type="password" id="editTeacherPassword">
+    <button type="submit">Update Teacher</button>
+</form>
+
+<h2>Edit Student</h2>
+<form id="editStudentForm">
+    <label for="editStudentId">Student ID:</label><input type="text" id="editStudentId">
+    <label for="editStudentName">Name:</label><input type="text" id="editStudentName">
+    <label for="editStudentSurname">Surname:</label><input type="text" id="editStudentSurname">
+    <label for="editStudentClassRoom">Classroom:</label><input type="text" id="editStudentClassRoom">
+    <label for="editStudentEmail">Email:</label><input type="email" id="editStudentEmail">
+    <label for="editStudentPhone">Phone Number:</label><input type="text" id="editStudentPhone">
+    <label for="editParentEmail">Parent Email:</label><input type="email" id="editParentEmail">
+    <label for="editParentPhone">Parent Phone:</label><input type="text" id="editParentPhone">
+    <label for="editStudentUsername">Username:</label><input type="text" id="editStudentUsername">
+    <label for="editStudentPassword">Password:</label><input type="password" id="editStudentPassword">
+    <button type="submit">Update Student</button>
+</form>
+
+<h2>Deactivate Accounts</h2>
+<form id="deactivateTeacherForm">
+    <label for="deactivateTeacherId">Teacher ID:</label><input type="text" id="deactivateTeacherId">
+    <button type="submit">Deactivate Teacher</button>
+</form>
+<form id="deactivateStudentForm">
+    <label for="deactivateStudentId">Student ID:</label><input type="text" id="deactivateStudentId">
+    <button type="submit">Deactivate Student</button>
+</form>
+
+<h2>Cleanup Accounts</h2>
+<form id="deleteTeacherForm">
+    <label for="deleteTeacherId">Teacher ID:</label><input type="text" id="deleteTeacherId">
+    <button type="submit">Delete Teacher</button>
+</form>
+<form id="deleteStudentForm">
+    <label for="deleteStudentId">Student ID:</label><input type="text" id="deleteStudentId">
+    <button type="submit">Delete Student</button>
+</form>
+
+<h2>Accounts Overview</h2>
+<button id="loadActiveTeachers">Load Active Teachers</button>
+<ul id="activeTeachersList"></ul>
+<button id="loadInactiveTeachers">Load Inactive Teachers</button>
+<ul id="inactiveTeachersList"></ul>
+<button id="loadActiveStudents">Load Active Students</button>
+<ul id="activeStudentsList"></ul>
+<button id="loadInactiveStudents">Load Inactive Students</button>
+<ul id="inactiveStudentsList"></ul>
+
+<script src="js/director.js"></script>
+</body>
+</html>

@@ -33,13 +33,25 @@ const handleLogin = async (event) => {
     return;
   }
 
-  const path = selectedRole === "teacher" ? "/teacher/login" : "/student/login";
+  let path = "/student/login";
+  if (selectedRole === "teacher") {
+    path = "/teacher/login";
+  } else if (selectedRole === "director") {
+    path = "/director/login";
+  }
 
   try {
     const response = await postAuth(path, { username, password });
     alert("Login successful.");
     if (selectedRole === "teacher") {
+      const data = await response.json();
+      localStorage.setItem("teacherId", data.teacherId || "");
       window.location.href = "teacher.html";
+    } else if (selectedRole === "director") {
+      const data = await response.json();
+      localStorage.setItem("directorId", data.directorId || "");
+      localStorage.setItem("schoolId", data.schoolId || "");
+      window.location.href = "director.html";
     } else {
       const data = await response.json();
       localStorage.setItem("studentId", data.studentId || "");
@@ -60,6 +72,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const teacherToggle = document.getElementById("teacherLoginToggle");
   if (teacherToggle) {
     teacherToggle.addEventListener("click", () => setRole("teacher"));
+  }
+
+  const directorToggle = document.getElementById("directorLoginToggle");
+  if (directorToggle) {
+    directorToggle.addEventListener("click", () => setRole("director"));
   }
 
   const form = document.getElementById("loginForm");

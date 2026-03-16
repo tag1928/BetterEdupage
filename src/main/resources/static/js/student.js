@@ -27,6 +27,17 @@ const renderGrades = (grades, assignmentsBySubject) => {
   });
 };
 
+const renderAssignments = (assignments) => {
+  const list = document.getElementById("assignmentsList");
+  if (!list) return;
+  list.innerHTML = "";
+  assignments.forEach((assignment) => {
+    const item = document.createElement("li");
+    item.textContent = `${assignment.subject || ""} - ${assignment.title || ""} (Due: ${assignment.deadline || ""})`;
+    list.appendChild(item);
+  });
+};
+
 const loadGrades = async () => {
   const studentId = localStorage.getItem("studentId");
   const classRoom = localStorage.getItem("classRoom");
@@ -44,10 +55,11 @@ const loadGrades = async () => {
     const assignmentsBySubject = new Map();
     assignments.forEach((assignment) => {
       if (!assignmentsBySubject.has(assignment.subject)) {
-        assignmentsBySubject.set(assignment.subject, assignment.description || "");
+        assignmentsBySubject.set(assignment.subject, assignment.title || "");
       }
     });
     renderGrades(grades, assignmentsBySubject);
+    renderAssignments(assignments);
   } catch (error) {
     alert("Failed to load grades.");
   }
@@ -55,4 +67,23 @@ const loadGrades = async () => {
 
 document.addEventListener("DOMContentLoaded", () => {
   loadGrades();
+
+  const filterButton = document.getElementById("filterAssignments");
+  if (filterButton) {
+    filterButton.addEventListener("click", async () => {
+      const classRoom = localStorage.getItem("classRoom");
+      const subjectFilter = document.getElementById("assignmentSubjectFilter");
+      const filterValue = subjectFilter ? subjectFilter.value.trim().toLowerCase() : "";
+      if (!classRoom) return;
+      try {
+        const assignments = await fetchJson(`/assignment/classroom/${classRoom}`);
+        const filtered = filterValue
+          ? assignments.filter((assignment) => (assignment.subject || "").toLowerCase().includes(filterValue))
+          : assignments;
+        renderAssignments(filtered);
+      } catch (error) {
+        alert("Failed to load assignments.");
+      }
+    });
+  }
 });

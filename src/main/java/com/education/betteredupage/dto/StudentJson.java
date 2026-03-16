@@ -13,12 +13,15 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class StudentJson
 {
+	private String ID;
 	private List<GradeJson> grades;
+	private String classRoom;
 	private String name;
 	private String surname;
-	private String classRoom;
 	private String username;
 	private String password;
+	private String email;
+	private String phoneNumber;
 	private String parentEmail;
-	private Integer parentPhoneNumber;
+	private String parentPhoneNumber;
 }

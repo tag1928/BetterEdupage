@@ -19,11 +19,16 @@ public class Student
 	@OneToMany(mappedBy = "student")
 	private List<Grade> grades;
 
+	@ManyToOne
+	@JoinColumn(name = "class_room") private ClassRoom classRoom;
+
 	@Column(nullable = false) private String name;
 	@Column(nullable = false) private String surname;
-	@Column(nullable = false) private String classRoom;
-	@Column(nullable = false) private String username;
+	@Column(nullable = false, unique = true) private String username;
 	@Column(nullable = false) private String password;
+	@Column(nullable = false, unique = true) private String email;
+	@Column(nullable = false) private String phoneNumber;
 	@Column(nullable = false) private String parentEmail;
-	@Column(nullable = false) private int parentPhoneNumber;
+	@Column(nullable = false) private String parentPhoneNumber;
+	@Column(nullable = false) private boolean active;
 }

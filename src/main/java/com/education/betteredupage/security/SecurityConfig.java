@@ -17,27 +17,48 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig
 {
 	@Bean
-	public SecurityFilterChain filterChain(HttpSecurity http)
+	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception
 	{
 		http
 			.authorizeHttpRequests(auth -> auth
 				.requestMatchers(
 					"/",
 					"/index.html",
-					"/register.html",
 					"/login.html",
+					"/register.html",
 					"/js/**"
 				).permitAll()
 				.requestMatchers(
-					"/student/register",
-					"/teacher/register",
 					"/student/login",
-					"/teacher/login"
+					"/teacher/login",
+					"/director/login",
+					"/director/register"
 				).permitAll()
+
+				.requestMatchers("/director.html").hasRole("DIRECTOR")
 				.requestMatchers("/teacher.html").hasRole("TEACHER")
 				.requestMatchers("/student.html").hasAnyRole("STUDENT", "TEACHER")
-				.requestMatchers("/teacher/**", "/assignment/**", "/grade/**").hasRole("TEACHER")
+
+				.requestMatchers("/director/**").hasRole("DIRECTOR")
+				.requestMatchers("/teacher/register", "/student/register").hasRole("DIRECTOR")
+
+				// Assignment routes - specific first, catch-all last
+				.requestMatchers("/assignment/post").hasRole("TEACHER")
+				.requestMatchers("/assignment/classroom/**").hasAnyRole("STUDENT", "TEACHER")
+				.requestMatchers("/assignment/teacher/**").hasRole("TEACHER")
+				.requestMatchers("/assignment/**").hasRole("TEACHER")
+
+				// Grade routes
+				.requestMatchers("/grade/post").hasRole("TEACHER")
+				.requestMatchers("/grade/student/**").hasAnyRole("STUDENT", "TEACHER")
+				.requestMatchers("/grade/**").hasRole("TEACHER")
+
+				// Student routes
 				.requestMatchers("/student/**").hasAnyRole("STUDENT", "TEACHER")
+
+				// Teacher routes
+				.requestMatchers("/teacher/**").hasRole("TEACHER")
+
 				.anyRequest().authenticated()
 			)
 			.csrf(AbstractHttpConfigurer::disable)

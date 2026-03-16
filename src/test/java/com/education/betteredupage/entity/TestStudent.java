@@ -29,8 +29,11 @@ public class TestStudent
 		student.setClassRoom("5A");
 		student.setUsername("cooljack_15");
 		student.setPassword("secure_password");
+		student.setEmail("jack.smith@test.com");
+		student.setPhoneNumber("12345");
 		student.setParentEmail("WW.braxtonhenley@gmail.com");
-		student.setParentPhoneNumber(1111);
+		student.setParentPhoneNumber("1111");
+		student.setActive(true);
 	}
 	@Test
 	public void test()
@@ -44,12 +47,15 @@ public class TestStudent
 		StudentJson invalidStudent = new StudentJson(
 			null,
 			null,
+			null,
 			"Smith",
 			"5A",
 			"cooljack_15",
 			"secure_password",
+			"student@test.com",
+			"12345",
 			"WW.braxtonhenley@gmail.com",
-			1111
+			"1111"
 		);
 
 		Assertions.assertThrows(IllegalArgumentException.class, () -> studentService.add(invalidStudent));
